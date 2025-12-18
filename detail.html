@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - WebPortals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300 overflow-x-hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-md transition-all duration-300">
+        <nav class="container mx-auto px-3 py-2 md:px-4 md:py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-globe text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">WebPortals</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Home</a>
+                    <a href="categories.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Categories</a>
+                    <a href="search.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Search</a>
+                    <a href="dashboard.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Dashboard</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 transform hover:scale-110">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    <a href="login.html" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="container mx-auto px-4 py-4">
+        <div class="breadcrumb text-sm">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="search.html">Search</a>
+            <span>/</span>
+            <span>Job Details</span>
+        </div>
+    </div>
+
+    <!-- Detail Section -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg animate-fade-up">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-2">Senior Software Engineer</h1>
+                                <p class="text-gray-600 dark:text-gray-400">Tech Solutions Inc. • Mumbai, Maharashtra • Full-time</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="toggleBookmark(this)" class="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                                <button onclick="copyToClipboard(window.location.href)" class="p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-64 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl mb-6 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800" alt="Job" class="w-full h-full object-cover">
+                        </div>
+
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Job Description</h2>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">We are looking for an experienced Senior Software Engineer to join our dynamic team. The ideal candidate will have a strong background in software development and be passionate about creating innovative solutions.</p>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-2 mt-6">Responsibilities:</h3>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-2 mb-4">
+                                <li>Design and develop scalable software solutions</li>
+                                <li>Collaborate with cross-functional teams</li>
+                                <li>Write clean, maintainable code</li>
+                                <li>Participate in code reviews</li>
+                                <li>Mentor junior developers</li>
+                            </ul>
+                            <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-2 mt-6">Requirements:</h3>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 space-y-2">
+                                <li>Bachelor's degree in Computer Science or related field</li>
+                                <li>5+ years of experience in software development</li>
+                                <li>Proficiency in JavaScript, Python, or Java</li>
+                                <li>Experience with cloud platforms (AWS, Azure, GCP)</li>
+                                <li>Strong problem-solving skills</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Company Information</h2>
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-building text-white text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 dark:text-white">Tech Solutions Inc.</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Technology • 500-1000 employees</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400">Tech Solutions Inc. is a leading technology company specializing in innovative software solutions for businesses worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg sticky top-24 animate-fade-up" style="animation-delay: 0.2s">
+                        <div class="mb-6">
+                            <div class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">₹8-12 LPA</div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Salary Range</p>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-map-marker-alt mr-3 text-purple-600 dark:text-purple-400"></i>
+                                <span>Mumbai, Maharashtra</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-briefcase mr-3 text-purple-600 dark:text-purple-400"></i>
+                                <span>Full-time</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-clock mr-3 text-purple-600 dark:text-purple-400"></i>
+                                <span>Posted 2 days ago</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-users mr-3 text-purple-600 dark:text-purple-400"></i>
+                                <span>50+ applicants</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 transform mb-3">
+                            Apply Now
+                        </button>
+                        <button class="w-full py-3 border-2 border-purple-600 text-purple-600 dark:text-purple-400 rounded-xl font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-300">
+                            Save for Later
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-globe text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">WebPortals</span>
+                    </div>
+                    <p class="text-gray-400">Your gateway to everything - jobs, news, services, and more.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-purple-400 transition-colors duration-200">Home</a></li>
+                        <li><a href="categories.html" class="hover:text-purple-400 transition-colors duration-200">Categories</a></li>
+                        <li><a href="search.html" class="hover:text-purple-400 transition-colors duration-200">Search</a></li>
+                        <li><a href="dashboard.html" class="hover:text-purple-400 transition-colors duration-200">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-purple-400 transition-colors duration-200">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-purple-400 transition-colors duration-200">Contact</a></li>
+                        <li><a href="faq.html" class="hover:text-purple-400 transition-colors duration-200">FAQ</a></li>
+                        <li><a href="terms.html" class="hover:text-purple-400 transition-colors duration-200">Terms & Privacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Contact Info</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-purple-400"></i>
+                            <span>123 Business Park, Sector 18, Noida, Uttar Pradesh 201301, India</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-purple-400"></i>
+                            <span>+91 11 2345 6789</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-purple-400"></i>
+                            <span>info@webportals.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400 mb-2">© 2024 WebPortals. All rights reserved.</p>
+                <p class="text-gray-500 text-sm">Designed and Developed by <span class="text-purple-400 font-semibold">Anra Solutions Pvt. Ltd.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

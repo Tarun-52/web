@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMint - Your Gateway to Everything</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300 overflow-x-hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-md transition-all duration-300">
+        <nav class="container mx-auto px-3 py-2 md:px-4 md:py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center transform hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-globe text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">WebMint</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Home</a>
+                    <a href="categories.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Categories</a>
+                    <a href="search.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Search</a>
+                    <a href="dashboard.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Dashboard</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">About</a>
+                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium transition-colors duration-200">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300 transform hover:scale-110">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex flex-col space-y-3 mt-4">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Home</a>
+                    <a href="categories.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Categories</a>
+                    <a href="search.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Search</a>
+                    <a href="dashboard.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Dashboard</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">About</a>
+                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 font-medium">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-purple-600 via-pink-500 to-orange-500 text-white py-20 md:py-32">
+        <div class="absolute inset-0 bg-black/20"></div>
+        
+        <!-- Animated Background Icons -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="floating-icon" style="top: 10%; left: 5%; animation-delay: 0s;">
+                <i class="fas fa-briefcase text-white/20 text-4xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 20%; left: 15%; animation-delay: 1s;">
+                <i class="fas fa-newspaper text-white/20 text-3xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 30%; left: 25%; animation-delay: 2s;">
+                <i class="fas fa-concierge-bell text-white/20 text-5xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 15%; right: 10%; animation-delay: 0.5s;">
+                <i class="fas fa-list text-white/20 text-4xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 25%; right: 20%; animation-delay: 1.5s;">
+                <i class="fas fa-file-alt text-white/20 text-3xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 35%; right: 30%; animation-delay: 2.5s;">
+                <i class="fas fa-graduation-cap text-white/20 text-4xl"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 20%; left: 10%; animation-delay: 0.8s;">
+                <i class="fas fa-search text-white/20 text-3xl"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 30%; left: 20%; animation-delay: 1.8s;">
+                <i class="fas fa-user text-white/20 text-4xl"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 15%; right: 15%; animation-delay: 0.3s;">
+                <i class="fas fa-chart-line text-white/20 text-5xl"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 25%; right: 25%; animation-delay: 1.3s;">
+                <i class="fas fa-bell text-white/20 text-3xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 50%; left: 8%; animation-delay: 0.6s;">
+                <i class="fas fa-globe text-white/20 text-4xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 60%; right: 8%; animation-delay: 1.6s;">
+                <i class="fas fa-star text-white/20 text-3xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 45%; left: 50%; animation-delay: 0.4s;">
+                <i class="fas fa-heart text-white/20 text-4xl"></i>
+            </div>
+            <div class="floating-icon" style="top: 55%; right: 40%; animation-delay: 1.2s;">
+                <i class="fas fa-shield-alt text-white/20 text-3xl"></i>
+            </div>
+            <div class="floating-icon" style="bottom: 40%; left: 30%; animation-delay: 0.9s;">
+                <i class="fas fa-rocket text-white/20 text-4xl"></i>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center animate-fade-up">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Your Gateway to Everything
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-white/90">
+                    Discover jobs, news, services, and more in one powerful portal
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto mb-8">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-2 shadow-2xl border border-white/20">
+                        <div class="flex flex-col md:flex-row gap-2">
+                            <input type="text" placeholder="Search for jobs, news, services..." 
+                                class="flex-1 px-6 py-4 rounded-xl bg-white/20 backdrop-blur-sm text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300">
+                            <select class="px-6 py-4 rounded-xl bg-white/20 backdrop-blur-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50 transition-all duration-300">
+                                <option value="all" class="text-gray-900">All Categories</option>
+                                <option value="jobs" class="text-gray-900">Jobs</option>
+                                <option value="news" class="text-gray-900">News</option>
+                                <option value="services" class="text-gray-900">Services</option>
+                            </select>
+                            <button class="px-8 py-4 bg-white text-purple-600 rounded-xl font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                                <i class="fas fa-search mr-2"></i>Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="register.html" class="px-8 py-4 bg-white text-purple-600 rounded-xl font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        Get Started Free
+                    </a>
+                    <a href="about.html" class="px-8 py-4 bg-white/10 backdrop-blur-lg text-white rounded-xl font-semibold hover:bg-white/20 border border-white/30 transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-orange-300 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-16 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2" data-count="10000">0</div>
+                    <div class="text-gray-600 dark:text-gray-400">Active Users</div>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent mb-2" data-count="5000">0</div>
+                    <div class="text-gray-600 dark:text-gray-400">Job Listings</div>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-2" data-count="2500">0</div>
+                    <div class="text-gray-600 dark:text-gray-400">News Articles</div>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-900/20 dark:to-violet-900/20 transform hover:scale-105 transition-all duration-300">
+                    <div class="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent mb-2" data-count="8000">0</div>
+                    <div class="text-gray-600 dark:text-gray-400">Services</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    Explore Categories
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Find what you're looking for</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Category Card 1 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-fade-up" style="animation-delay: 0.1s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-briefcase text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Jobs</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Find your dream job from thousands of listings</p>
+                    <button type="button" data-category="jobs" class="category-explore text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+                        Explore <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Category Card 2 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-fade-up" style="animation-delay: 0.2s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-newspaper text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">News</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Stay updated with latest news and updates</p>
+                    <button type="button" data-category="news" class="category-explore text-orange-600 dark:text-orange-400 font-semibold hover:underline">
+                        Explore <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Category Card 3 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-fade-up" style="animation-delay: 0.3s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-concierge-bell text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Services</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Discover professional services near you</p>
+                    <button type="button" data-category="services" class="category-explore text-green-600 dark:text-green-400 font-semibold hover:underline">
+                        Explore <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Category Card 4 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-fade-up" style="animation-delay: 0.4s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-list text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Listings</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Browse classified listings and ads</p>
+                    <button type="button" data-category="listings" class="category-explore text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                        Explore <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Category Card 5 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-fade-up" style="animation-delay: 0.5s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-rose-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-file-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Documents</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Access important documents and files</p>
+                    <button type="button" data-category="documents" class="category-explore text-red-600 dark:text-red-400 font-semibold hover:underline">
+                        Explore <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </button>
+                </div>
+
+                <!-- Category Card 6 -->
+                <div class="group bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 cursor-pointer animate-fade-up" style="animation-delay: 0.6s">
+                    <div class="w-16 h-16 bg-gradient-to-br from-teal-500 to-cyan-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Courses</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Learn new skills with online courses</p>
+                    <button type="button" data-category="courses" class="category-explore text-teal-600 dark:text-teal-400 font-semibold hover:underline">
+                        Explore <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Details Modal (shared with Categories page) -->
+    <div id="categoryModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-lg w-full mx-4 p-6 relative animate-fade-up">
+            <button id="closeCategoryModal" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="flex items-center mb-4">
+                <div id="categoryModalIcon" class="w-12 h-12 rounded-xl flex items-center justify-center mr-3"></div>
+                <div>
+                    <h2 id="categoryModalTitle" class="text-2xl font-bold text-gray-800 dark:text-white"></h2>
+                    <p id="categoryModalSubtitle" class="text-sm text-gray-500 dark:text-gray-400"></p>
+                </div>
+            </div>
+            <p id="categoryModalDescription" class="text-gray-600 dark:text-gray-300 mb-4"></p>
+            <ul id="categoryModalPoints" class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1 mb-4 text-sm"></ul>
+            <div class="flex items-center justify-between">
+                <a id="categoryModalLink" href="#" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg text-sm font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300 transform">
+                    Open in Search
+                </a>
+                <button id="categoryModalCloseSecondary" class="px-4 py-2 text-gray-600 dark:text-gray-300 text-sm hover:text-purple-600 dark:hover:text-purple-400">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Content Section -->
+    <section class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    Featured Content
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Latest updates and trending items</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 animate-fade-up">
+                    <div class="w-full h-48 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800" alt="Featured" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Top Tech Jobs 2024</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Discover the most in-demand tech positions this year</p>
+                    <a href="detail.html" class="text-purple-600 dark:text-purple-400 font-semibold hover:underline">
+                        Read More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 animate-fade-up" style="animation-delay: 0.1s">
+                    <div class="w-full h-48 bg-gradient-to-br from-orange-400 to-yellow-400 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800" alt="Featured" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Industry News Update</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Latest developments in the industry</p>
+                    <a href="detail.html" class="text-orange-600 dark:text-orange-400 font-semibold hover:underline">
+                        Read More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 animate-fade-up" style="animation-delay: 0.2s">
+                    <div class="w-full h-48 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Featured" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">Premium Services</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Explore our curated list of premium services</p>
+                    <a href="detail.html" class="text-green-600 dark:text-green-400 font-semibold hover:underline">
+                        Read More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 animate-fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    What Our Users Say
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">Trusted by thousands of users</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 animate-fade-up">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">RK</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800 dark:text-white">Rajesh Kumar</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Software Engineer</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">"Found my dream job within a week! The portal is amazing and user-friendly."</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 animate-fade-up" style="animation-delay: 0.1s">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-xl">PK</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800 dark:text-white">Priya Sharma</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Marketing Manager</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">"Great platform for finding services and staying updated with industry news."</p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 animate-fade-up" style="animation-delay: 0.2s">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold text-xl">AS</div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800 dark:text-white">Amit Singh</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Business Owner</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">"Excellent service! The dashboard is intuitive and the search functionality is powerful."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-globe text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">WebMint</span>
+                    </div>
+                    <p class="text-gray-400">Your gateway to everything - jobs, news, services, and more.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-purple-400 transition-colors duration-200">Home</a></li>
+                        <li><a href="categories.html" class="hover:text-purple-400 transition-colors duration-200">Categories</a></li>
+                        <li><a href="search.html" class="hover:text-purple-400 transition-colors duration-200">Search</a></li>
+                        <li><a href="dashboard.html" class="hover:text-purple-400 transition-colors duration-200">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="hover:text-purple-400 transition-colors duration-200">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-purple-400 transition-colors duration-200">Contact</a></li>
+                        <li><a href="faq.html" class="hover:text-purple-400 transition-colors duration-200">FAQ</a></li>
+                        <li><a href="terms.html" class="hover:text-purple-400 transition-colors duration-200">Terms & Privacy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Contact Info</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-purple-400"></i>
+                            <span>123 Business Park, Sector 18, Noida, Uttar Pradesh 201301, India</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-purple-400"></i>
+                            <span>+91 11 2345 6789</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-purple-400"></i>
+                            <span>info@webportals.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400 mb-2">© 2024 WebMint. All rights reserved.</p>
+                <p class="text-gray-500 text-sm">Designed and Developed by <span class="text-purple-400 font-semibold">Anra Solutions Pvt. Ltd.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
